@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Status #{{ complaint.id }} | Smart City Complaint System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm bg-white p-4">
+            <h2 class="h4 fw-bold mb-1">Update Complaint Status</h2>
+            <p class="text-muted small mb-4">Complaint #{{ complaint.id }} &mdash; {{ complaint.category }}</p>
+
+            <div class="bg-light rounded-3 p-3 border mb-4 small">
+                <div class="mb-1"><strong>Citizen:</strong> {{ complaint.user.get_full_name|default:complaint.user.username }}</div>
+                <div class="mb-1"><strong>Location:</strong> {{ complaint.location }}</div>
+                <div class="mb-1"><strong>Submitted:</strong> {{ complaint.created_at|date:"M d, Y h:i A" }}</div>
+                <div><strong>Description:</strong> {{ complaint.description }}</div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label for="{{ form.status.id_for_label }}" class="form-label fw-semibold">New Status</label>
+                    {{ form.status }}
+                    {% if form.status.errors %}
+                        <div class="text-danger small mt-1">{{ form.status.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-navy px-4">
+                        <i class="bi bi-check2-circle me-1"></i>Save Status
+                    </button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

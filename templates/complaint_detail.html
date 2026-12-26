@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Complaint #{{ complaint.id }} | Smart City Complaint System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm bg-white p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+                <div>
+                    <span class="text-muted small">Complaint ID</span>
+                    <h2 class="h4 fw-bold mb-0">#{{ complaint.id }} &mdash; {{ complaint.category }}</h2>
+                </div>
+                <div>
+                    {% include '_status_badge.html' with status=complaint.status %}
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                    <div class="text-muted small">Location</div>
+                    <div class="fw-semibold">{{ complaint.location }}</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted small">Submission Date</div>
+                    <div class="fw-semibold">{{ complaint.created_at|date:"M d, Y h:i A" }}</div>
+                </div>
+                {% if user.is_staff %}
+                    <div class="col-sm-6">
+                        <div class="text-muted small">Citizen Name</div>
+                        <div class="fw-semibold">
+                            {{ complaint.user.get_full_name|default:complaint.user.username }} ({{ complaint.user.username }})
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="text-muted small">Citizen Email</div>
+                        <div class="fw-semibold">{{ complaint.user.email|default:"N/A" }}</div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <div class="text-muted small mb-1">Description</div>
+                <div class="p-3 bg-light rounded-3 border">
+                    {{ complaint.description|linebreaksbr }}
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                {% if user.is_staff %}
+                    <a href="{% url 'update_status' complaint.id %}" class="btn btn-navy">
+                        <i class="bi bi-pencil-square me-1"></i>Update Status
+                    </a>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">Back to Admin Dashboard</a>
+                {% else %}
+                    <a href="{% url 'my_complaints' %}" class="btn btn-outline-secondary">Back to My Complaints</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

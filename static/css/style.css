@@ -1,0 +1,91 @@
+/* Smart City Complaint System - Custom Styles */
+
+:root {
+    --navy-primary: #0f2942;
+    --blue-accent: #1d5fa7;
+    --dashboard-bg: #f4f6f9;
+}
+
+body {
+    background-color: var(--dashboard-bg);
+    color: #212529;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar-navy {
+    background-color: var(--navy-primary);
+}
+
+.btn-navy {
+    background-color: var(--navy-primary);
+    border-color: var(--navy-primary);
+    color: #ffffff;
+}
+
+.btn-navy:hover,
+.btn-navy:focus {
+    background-color: var(--blue-accent);
+    border-color: var(--blue-accent);
+    color: #ffffff;
+}
+
+.hero-section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e9f0;
+}
+
+.card {
+    border: 1px solid #e5e9f0;
+    border-radius: 12px;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e9f0;
+    border-left: 4px solid var(--blue-accent);
+}
+
+.stat-card.stat-pending {
+    border-left-color: #f0ad4e;
+}
+
+.stat-card.stat-progress {
+    border-left-color: #0d6efd;
+}
+
+.stat-card.stat-resolved {
+    border-left-color: #198754;
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: #eaf1fb;
+    color: var(--blue-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.table th {
+    font-weight: 600;
+    color: var(--navy-primary);
+    background-color: #f8fafc;
+}
+
+.footer-bar {
+    background-color: #ffffff;
+    border-top: 1px solid #e5e9f0;
+    color: #6c757d;
+}

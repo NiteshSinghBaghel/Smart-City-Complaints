@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Smart City Complaint System{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h2 class="h4 fw-bold mb-1">Administrator Dashboard</h2>
+        <p class="text-muted small mb-0">Monitor all citizen complaints, update resolution statuses, and manage records.</p>
+    </div>
+    <a href="/admin/" class="btn btn-outline-dark btn-sm">
+        <i class="bi bi-gear me-1"></i>Django Admin
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="stat-card p-3 shadow-sm">
+            <div class="text-muted small">Total Complaints</div>
+            <div class="fs-3 fw-bold mt-1">{{ total_count }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="stat-card stat-pending p-3 shadow-sm">
+            <div class="text-muted small">Pending</div>
+            <div class="fs-3 fw-bold mt-1 text-warning-emphasis">{{ pending_count }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="stat-card stat-progress p-3 shadow-sm">
+            <div class="text-muted small">In Progress</div>
+            <div class="fs-3 fw-bold mt-1 text-primary">{{ in_progress_count }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="stat-card stat-resolved p-3 shadow-sm">
+            <div class="text-muted small">Resolved</div>
+            <div class="fs-3 fw-bold mt-1 text-success">{{ resolved_count }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm bg-white">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-bold">All Registered Complaints</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Citizen</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Submitted On</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for complaint in complaints %}
+                    <tr>
+                        <td class="fw-semibold">#{{ complaint.id }}</td>
+                        <td>
+                            <div class="fw-semibold">{{ complaint.user.get_full_name|default:complaint.user.username }}</div>
+                            <div class="text-muted small">{{ complaint.user.email }}</div>
+                        </td>
+                        <td>{{ complaint.category }}</td>
+                        <td>{{ complaint.location }}</td>
+                        <td class="text-muted small">{{ complaint.created_at|date:"M d, Y h:i A" }}</td>
+                        <td>{% include '_status_badge.html' with status=complaint.status %}</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <a href="{% url 'complaint_detail' complaint.id %}" class="btn btn-sm btn-outline-secondary" title="View Details">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{% url 'update_status' complaint.id %}" class="btn btn-sm btn-outline-primary" title="Update Status">
+                                    <i class="bi bi-pencil-square"></i> Update
+                                </a>
+                                <form method="post" action="{% url 'delete_complaint' complaint.id %}" class="d-inline" onsubmit="return confirm('Delete complaint #{{ complaint.id }}?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete Complaint">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No complaints have been submitted yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

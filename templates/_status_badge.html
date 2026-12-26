@@ -1,0 +1,9 @@
+{% if status == 'Pending' %}
+    <span class="badge rounded-pill text-bg-warning text-dark">Pending</span>
+{% elif status == 'In Progress' %}
+    <span class="badge rounded-pill text-bg-primary">In Progress</span>
+{% elif status == 'Resolved' %}
+    <span class="badge rounded-pill text-bg-success">Resolved</span>
+{% else %}
+    <span class="badge rounded-pill text-bg-secondary">{{ status }}</span>
+{% endif %}
